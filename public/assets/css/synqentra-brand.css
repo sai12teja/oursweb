@@ -420,6 +420,10 @@ body:has(.offcanvas.show) .progress-wrap { display: none !important; }
 }
 .tf-btn-arrow::before { background: var(--sq-fill); }
 
+/* Swiper pagination: inactive bullet still used the old template purple
+   (rgba(92,87,231,.3)); active was already cobalt. Last purple leak closed. */
+.sw-dot-pagination .swiper-pagination-bullet { background: rgba(49, 94, 251, .30); }
+
 /* Secondary pricing CTA on the dark glass card (no style-bg-* variant):
    was a flat grey pill. Light card variants keep the template styling. */
 .pricing-item:not([class*="style-bg-"]) .tf-btn.style-color-2 {
@@ -774,4 +778,139 @@ select:focus-visible {
 .sq-dark .sidebar-filter {
   background-color: var(--sq-surface-1) !important; /* template uses !important */
   border-color: var(--sq-line);
+}
+
+/* 13) CINEMATIC ATMOSPHERE ----------------------------------------
+   A filmic backdrop on every dark page: a slow cobalt aurora drifting
+   behind the content, an edge vignette, and a fine grain over the top.
+   Pure CSS. The base fill moves to the root so a fixed backdrop can sit
+   behind #wrapper (which is lifted above it). pointer-events: none
+   everywhere, so nothing here intercepts a click. */
+html { background-color: var(--sq-obsidian); }
+body:has(#wrapper.sq-dark) { background-color: var(--sq-obsidian); }
+#wrapper.sq-dark { background-color: transparent; position: relative; z-index: 1; }
+
+/* Aurora — three soft cobalt/ice fields, overscanned so the drift never
+   reveals an edge, animated on the GPU (transform only). */
+body:has(#wrapper.sq-dark)::before {
+  content: "";
+  position: fixed;
+  inset: -12vmax;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42vmax 34vmax at 16% 4%, rgba(49, 94, 251, .26), transparent 60%),
+    radial-gradient(50vmax 40vmax at 90% 18%, rgba(23, 37, 84, .50), transparent 62%),
+    radial-gradient(40vmax 34vmax at 60% 104%, rgba(138, 180, 255, .12), transparent 60%);
+  animation: sqAurora 36s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes sqAurora {
+  from { transform: translate3d(-2%, -1%, 0) scale(1.05); }
+  to   { transform: translate3d(3%, 2.5%, 0) scale(1.14); }
+}
+
+/* Vignette — darkens the top and the four corners so the frame reads as
+   a lit scene rather than a flat fill. Also behind the content. */
+body:has(#wrapper.sq-dark)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 86% at 50% -8%, transparent 52%, rgba(3, 5, 11, .55) 100%),
+    radial-gradient(100% 100% at 50% 118%, transparent 60%, rgba(3, 5, 11, .45) 100%);
+}
+
+/* Grain — a fixed noise wash over the content (but under the mobile menu
+   and chat, which live outside #wrapper). Soft-light keeps it a texture,
+   not a haze. */
+#wrapper.sq-dark::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .5;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Let the aurora bleed faintly through the solid dark bands for continuity */
+.section-style-dark { background-color: rgba(8, 11, 20, .82) !important; }
+.footer.style-2 { background: rgba(8, 11, 20, .86); }
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(#wrapper.sq-dark)::before { animation: none; }
+}
+
+/* 14) NAVBAR — CINEMATIC ELEVATION --------------------------------
+   Glass gloss on the top edge, a scroll-driven sheen that sweeps the bar
+   (--sq-sheen is written by synqentra-nav.js), a brighter indicator, and
+   one unified gradient CTA on every page (home shipped a gradient button,
+   inner pages a flat one). */
+.header .header-right .tf-btn:not(.mobile-button) {
+  background-image: linear-gradient(135deg, #4D74FF 0%, var(--sq-cobalt) 48%, var(--sq-cobalt-press) 100%) !important;
+  box-shadow: 0 10px 26px -10px rgba(49, 94, 251, .66), inset 0 1px 0 rgba(255, 255, 255, .24) !important;
+}
+
+/* Brighter, more dimensional active indicator */
+.sq-nav-pill {
+  box-shadow: 0 10px 24px -6px rgba(49, 94, 251, .9),
+              0 0 18px -2px rgba(90, 130, 255, .55),
+              inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+
+@media (min-width: 1200px) {
+  .header.header-fixed .header-content { position: relative; }
+  /* keep the logo, links and CTA above the gloss/sheen layers */
+  .header.header-fixed .header-content > * { position: relative; z-index: 1; }
+  .header.header-fixed .header-content::before,
+  .header.header-fixed .header-content::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* glossy highlight along the top edge of the glass */
+  .header.header-fixed .header-content::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, 0) 44%);
+    mix-blend-mode: screen;
+    opacity: .85;
+  }
+  /* specular sheen whose position tracks page-scroll progress */
+  .header.header-fixed .header-content::after {
+    background: linear-gradient(104deg,
+      transparent calc(var(--sq-sheen, 0) * 150% - 32%),
+      rgba(173, 201, 255, .16) calc(var(--sq-sheen, 0) * 150% - 7%),
+      rgba(255, 255, 255, .06) calc(var(--sq-sheen, 0) * 150%),
+      transparent calc(var(--sq-sheen, 0) * 150% + 24%));
+    mix-blend-mode: screen;
+  }
+}
+@media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
+  .header.header-fixed .header-content::after { display: none; }
+}
+
+/* 15) HERO LOAD REVEAL (CSS, ticker-independent) ------------------
+   The hero's on-load items are revealed by a CSS animation rather than the
+   JS animation ticker (gsapAnimation.js adds .sq-reveal-in + a per-item
+   --sq-reveal-delay). CSS animations run on the document timeline, so the
+   hero reaches its visible end state even when a background/throttled tab
+   starves requestAnimationFrame — no more blank hero until the first scroll.
+   Opacity + the independent `translate` property only, so the locked end
+   state never fights the CTA's transform-based hover/pointer-lean. */
+.wg-hero-area .sq-reveal-in {
+  animation: sqHeroReveal .85s var(--sq-ease-out) both;
+  animation-delay: var(--sq-reveal-delay, 0s);
+}
+@keyframes sqHeroReveal {
+  from { opacity: 0; translate: 0 16px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-hero-area .sq-reveal-in { animation: none; opacity: 1; translate: none; }
 }
