@@ -458,6 +458,14 @@ body:has(.offcanvas.show) .progress-wrap { display: none !important; }
   .section-process .name-process > span:first-child { transition: none; }
 }
 
+/* FOOTER — social row in the brand column (template shipped none). Icons reuse
+   the template's .item-social (cobalt fill on hover via the remapped gradient). */
+.footer .list-social {
+  list-style: none;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
 /* Secondary pricing CTA on the dark glass card (no style-bg-* variant):
    was a flat grey pill. Light card variants keep the template styling. */
 .pricing-item:not([class*="style-bg-"]) .tf-btn.style-color-2 {
