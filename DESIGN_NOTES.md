@@ -4,25 +4,44 @@ Companion to [UI-STYLING.md](UI-STYLING.md). That file documents *how the system
 is built*; this one records *the design decisions and references* behind the
 premium pass on the existing sections.
 
-> **Research note.** The Mobbin MCP was unreachable during this session
-> (server reported "not connected" across repeated retries), so the references
-> below are named directional benchmarks from well-known premium B2B/AI product
-> sites rather than live Mobbin citations. Re-run the Mobbin research when the
-> connector is available and swap in the specific screens.
+> **Research note.** Mobbin MCP connected; the references below are specific
+> Mobbin section screens (web) pulled this session, cited by site name + link.
 
-## 1. Reference direction (3–5 benchmarks)
+## 1. Mobbin references per section
 
-| Area | Benchmark direction | What we borrow |
-|------|--------------------|----------------|
-| Overall / dark canvas | **Linear**, **Vercel** | Near-black canvas, one saturated accent, generous whitespace, restrained motion |
-| Hero | **Framer**, **Linear** | Oversized display headline, tight tracking, single primary CTA, subtle depth behind the figure |
-| Features / services | **Stripe**, **Resend** | Bordered cards on dark, soft shadow, icon chip, hover lift, equal gaps |
-| Process / steps | **Stripe** docs, **Mintlify** | Numbered badges on a connecting rail, one active step emphasised |
-| Pricing | **Linear**, **Raycast** | One highlighted plan, quiet secondary plans, clean feature list |
-| Footer | **Vercel**, **Resend** | Column groups, newsletter, social row, calm bottom bar |
+### Services / features cards
+- [Aboard — features grid](https://mobbin.com/sites/sections/2385f307-1f61-4ae2-86ba-82c4456f1573) — **primary**. Dark 3×2 grid; each card: rounded-square icon chip (tinted), bold title, muted 2-line body, hairline border + soft shadow, even gaps.
+- [Jitter — feature pairs](https://mobbin.com/sites/sections/a0b1fcee-ed8b-4709-a230-d750ca54c280) — soft circular icon chip, generous whitespace, strong title/body hierarchy.
+- [Fibery — compact feature list](https://mobbin.com/sites/sections/3f148051-6eff-401c-bc33-113cc1d2e964) — small coloured icon tiles, tight 4-col rhythm.
+- **Borrow:** consistent card padding, a tinted icon chip, hairline border + soft shadow, equal gaps, 2-line body cap.
 
-These match the brief's request for premium web references; they're the honest
-basis for the direction until Mobbin can be re-queried.
+### Pricing
+- [Zendesk — plan row](https://mobbin.com/sites/sections/ce2647e2-7b63-4ef9-a35e-5d676312f03d) — **primary**. "Most popular" ribbon tab sits on top of the highlighted card, which carries a solid border; clean price typography.
+- [Dovetail — plans](https://mobbin.com/sites/sections/623b2b4a-9071-4717-ae9b-8ea2494df43f) — "Most popular" badge, lightly tinted highlighted card.
+- [Clerk — tiered feature table](https://mobbin.com/sites/sections/6716a237-837a-4634-8aa7-c0592e15e2f6) — free/pro columns, check-list features, enterprise split.
+- **Borrow:** a "Recommended" ribbon tab on the highlighted engagement model + stronger border/elevation; clean price lockup (ours is "Custom / by proposal").
+
+### Testimonials
+- [Cursor — quote grid](https://mobbin.com/sites/sections/146dd81b-925f-479d-b55c-2677c86f2fdd) — **primary**. 3-col muted quote cards; avatar + name + role pinned to the card bottom.
+- [Cursor — logo quote cards](https://mobbin.com/sites/sections/a433390e-b486-4bf1-9c7a-aa13f60dec7b) — company logo top, quote, avatar+role, arrow link.
+- [Cake Equity — avatar-top cards](https://mobbin.com/sites/sections/1f069a30-ced8-4c27-883a-676e1668da37) — avatar+name+role at top, tinted card.
+- **Borrow:** quote card with avatar + name + role, muted card bg, generous padding, consistent quote measure.
+
+### Process / steps
+- [Railway — "How the program works"](https://mobbin.com/sites/sections/35a42526-d3b6-4e26-abf7-47667d6e7479) — **primary**. Numbered circle badges connected by a vertical **rail line**, title + muted body per step, on a bordered dark card. This is the timeline rail to build.
+- [Escape Cafe — 01/02/03 row](https://mobbin.com/sites/sections/68d54554-65f5-4fd2-a974-c30e7c9eaffc) — horizontal numbered steps with a top rule.
+- [Kastle — "How it works" heading](https://mobbin.com/sites/sections/a14eaef1-524c-4927-bc6f-ab54dd2aecff) — eyebrow pill + serif display + short sub.
+- **Borrow:** Railway's numbered circle + connecting rail; keep our horizontal accordion but add the connector + badge treatment.
+
+### Footer
+- [Maze — columns + newsletter + social](https://mobbin.com/sites/sections/43b8823a-7002-4bd5-a23d-88673d35492a) — **primary**. Link columns, newsletter card with a "Follow us" social row grouped beside it, big wordmark.
+- [Zendesk — 5-column footer](https://mobbin.com/sites/sections/2e8bfe6a-f94b-4f8a-84f5-7fd518da9598) — dense link columns, newsletter row, social icons, calm legal bar.
+- [In Common With — editorial footer](https://mobbin.com/sites/sections/f1844604-7696-4970-b30e-43a7669e9ee1) — generous column gaps, quiet type.
+- **Borrow:** group "Follow us" social near the newsletter (Maze), keep the big wordmark + calm bottom bar (ours already matches).
+
+### Overall direction (unchanged)
+Dark canvas + one saturated accent + generous whitespace + restrained motion —
+the Linear/Vercel register the brand layer already targets.
 
 ## 2. Palette — keep the cobalt brand tokens
 
