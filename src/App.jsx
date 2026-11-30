@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { routes } from "./routes.js";
 import Page from "./Page.jsx";
+import HomeIslands from "./HomeIslands.jsx";
 import ChatWidget from "./ChatWidget.jsx";
 import { installLinkInterceptor } from "./agentra-init.js";
 import { installFormHandler } from "./forms.js";
@@ -38,6 +39,7 @@ export default function App() {
           element={<Page html={htmlByName["404"]} title="404 — SYNQENTRA" />}
         />
       </Routes>
+      <HomeIslands />
       <ChatWidget />
     </>
   );
