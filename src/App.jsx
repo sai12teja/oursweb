@@ -4,8 +4,10 @@ import { routes } from "./routes.js";
 import Page from "./Page.jsx";
 import HomeIslands from "./HomeIslands.jsx";
 import ChatWidget from "./ChatWidget.jsx";
+import RouteTransition from "./RouteTransition.jsx";
 import { installLinkInterceptor } from "./agentra-init.js";
 import { installFormHandler } from "./forms.js";
+import { installUx } from "./ux.js";
 
 // Load every converted fragment as a raw string at build time.
 const fragments = import.meta.glob("./pages/html/*.html", {
@@ -23,6 +25,7 @@ export default function App() {
   const navigate = useNavigate();
   useEffect(() => installLinkInterceptor(navigate), [navigate]);
   useEffect(() => installFormHandler(), []);
+  useEffect(() => installUx(), []);
 
   return (
     <>
@@ -40,6 +43,7 @@ export default function App() {
         />
       </Routes>
       <HomeIslands />
+      <RouteTransition />
       <ChatWidget />
     </>
   );
