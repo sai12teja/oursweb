@@ -9,7 +9,7 @@ export default function LogoMarquee() {
 
   return (
     <section
-      className="section-line py-16 overflow-hidden"
+      className="section-line py-16 lg:py-24 overflow-hidden"
       aria-label="Technologies and partners"
     >
       <div className="container">
@@ -47,7 +47,7 @@ function Logo({ name, src }) {
       src={src}
       alt={name}
       loading="lazy"
-      className="h-8 w-auto shrink-0 opacity-50 grayscale brightness-[2] transition hover:opacity-90 hover:grayscale-0"
+      className="h-8 w-auto shrink-0 opacity-60 grayscale brightness-[1.8] transition hover:opacity-100 hover:grayscale-0"
     />
   );
 }
