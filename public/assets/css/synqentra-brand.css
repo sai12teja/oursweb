@@ -501,6 +501,30 @@ body:has(.offcanvas.show) .progress-wrap { display: none !important; }
   box-shadow: inset 0 0 22px -6px rgba(49, 94, 251, .55);
 }
 .sq-dark .box-services-icon .icon i { color: #fff; }
+
+/* TESTIMONIALS / value cards — Mobbin ref (Cursor): the template left a faint
+   full-width purple divider and 37–40px gaps, so cards felt loose and basic.
+   Make the card a distinct surface, swap the divider for a short cobalt accent,
+   tighten the rhythm, and give the quote real hierarchy (bold headline + muted
+   supporting line + ice label). */
+.sq-dark .tes-item {
+  border-color: var(--sq-line-strong);
+  box-shadow: 0 30px 70px -50px rgba(8, 11, 20, .95);
+}
+.tes-item .title { margin-bottom: 16px !important; }
+.tes-item .line {
+  width: 44px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sq-fill);
+  margin-bottom: 18px !important;
+}
+.tes-item .text-tes {
+  margin-bottom: 24px !important;
+  color: var(--sq-text-muted);
+  font-weight: 500;
+}
+.tes-item .user-tes .name { color: var(--sq-ice); }
 .pricing-item.style-pro {
   box-shadow: 0 0 0 1px rgba(138, 180, 255, .3), 0 40px 80px -48px rgba(49, 94, 251, .8);
 }
