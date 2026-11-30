@@ -489,6 +489,19 @@ body:has(.offcanvas.show) .progress-wrap { display: none !important; }
   padding: 0;
   flex-wrap: wrap;
 }
+/* Mobbin refs (Maze/Zendesk): footer column headers as small uppercase labels
+   rather than heavy h4 headings — the premium footer signature. */
+@media (min-width: 576px) {
+  .footer .footer-content .title-mobile {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--sq-text-muted);
+    margin-bottom: 24px;
+  }
+}
 
 /* Secondary pricing CTA on the dark glass card (no style-bg-* variant):
    was a flat grey pill. Light card variants keep the template styling. */
