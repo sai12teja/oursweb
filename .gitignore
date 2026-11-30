@@ -13,3 +13,6 @@ supabase/.temp/
 .playwright-mcp/
 *-after-*.png
 home-after-*.png
+
+# visual QA before/after screenshots
+qa/

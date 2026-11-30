@@ -491,6 +491,46 @@ body:has(.offcanvas.show) .progress-wrap { display: none !important; }
   box-shadow: 0 0 0 1px rgba(138, 180, 255, .3), 0 40px 80px -48px rgba(49, 94, 251, .8);
 }
 
+/* PRICING — Mobbin refs (Zendesk/Dovetail): a "Recommended" ribbon on the
+   highlighted plan, a cleaner price lockup, and reordered rhythm (features
+   fill the mid-card gap, CTA pins to the bottom so both cards' CTAs align). */
+.pricing-item { position: relative; display: flex; flex-direction: column; justify-content: flex-start; }
+.plan-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--sq-fill);
+  color: #fff;
+  font: 700 12px/1 'Inter', -apple-system, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -8px rgba(49, 94, 251, .9), inset 0 1px 0 rgba(255, 255, 255, .3);
+  z-index: 2;
+}
+.plan-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 6px;
+  margin-bottom: 0 !important;
+  order: 2;
+}
+.plan-price span:last-child {
+  font-size: 13px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--sq-text-muted);
+}
+.pricing-item .top-item { order: 1; }
+.pricing-item .plan-feature { order: 3; margin-top: 24px !important; }
+.pricing-item .tf-btn.style-w-full { order: 4; margin-top: 28px !important; margin-bottom: 0 !important; }
+.feature-item { line-height: 1.45; }
+
 /* Lifts only where a pointer can hover, and never inside a Swiper
    (its overflow would clip the raised card) */
 @media (hover: hover) and (pointer: fine) {
