@@ -424,6 +424,40 @@ body:has(.offcanvas.show) .progress-wrap { display: none !important; }
    (rgba(92,87,231,.3)); active was already cobalt. Last purple leak closed. */
 .sw-dot-pagination .swiper-pagination-bullet { background: rgba(49, 94, 251, .30); }
 
+/* PROCESS — numbered step badges. The template rendered the step number as
+   plain text next to the label; promote it to a pill badge, and light it up
+   (cobalt fill) on the active step. Applies to both the collapsed label
+   (.naming-list) and the expanded panel (.box-process). */
+.section-process .name-process {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-process .name-process > span:first-child {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(49, 94, 251, .12);
+  box-shadow: inset 0 0 0 1px var(--sq-line-strong);
+  color: var(--sq-ice);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background var(--sq-t-med) var(--sq-ease-out),
+              color var(--sq-t-med) ease, box-shadow var(--sq-t-med) ease;
+}
+.section-process .accordion-horizontal-item.active .name-process > span:first-child {
+  background: var(--sq-fill);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px rgba(49, 94, 251, .8), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-process .name-process > span:first-child { transition: none; }
+}
+
 /* Secondary pricing CTA on the dark glass card (no style-bg-* variant):
    was a flat grey pill. Light card variants keep the template styling. */
 .pricing-item:not([class*="style-bg-"]) .tf-btn.style-color-2 {
