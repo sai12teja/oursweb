@@ -43,6 +43,22 @@ premium pass on the existing sections.
 Dark canvas + one saturated accent + generous whitespace + restrained motion —
 the Linear/Vercel register the brand layer already targets.
 
+## 2. Deep section pass (one commit each, before/after in `qa/`)
+
+| Section | Mobbin ref | What changed |
+|---------|-----------|--------------|
+| Pricing | Zendesk/Dovetail | "Recommended" ribbon on the highlighted card; "Custom" + muted caption lockup; features above CTA; zeroed the template's 80/68px margins so rhythm is tight and CTAs align |
+| Services | Aboard | Resting cards get a defined edge + soft shadow; icon chips tinted cobalt with an inner glow (were flat-dark until hover) |
+| Testimonials | Cursor | Short cobalt accent replaces the faint full-width purple divider; tightened rhythm; hierarchy (bold headline → muted quote → ice label) |
+| Process | Railway | Numbered badges stacked above titles + a horizontal connector rail so the 3 steps read as one timeline (desktop; swiper below 1200px) |
+| Footer | Maze/Zendesk | Column headers → small uppercase labels; social row (added earlier) grouped in the brand column |
+
+**Visual QA harness:** reduced-motion + injected CSS that disables the fixed
+aurora/grain/vignette layers and un-pins the GSAP section heights, so
+element/viewport screenshots render clean instead of the composited garble that
+full-page scroll shots produced. Before/after pairs at 390 and 1440 live in
+`qa/` (gitignored). No horizontal scroll at 360/390/768/1024/1280/1536.
+
 ## 2. Palette — keep the cobalt brand tokens
 
 No colour changes. The system lives in `synqentra-brand.css` §1 and is
