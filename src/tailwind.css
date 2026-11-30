@@ -1,0 +1,7 @@
+/* Tailwind utility layer. preflight is disabled in tailwind.config.js, so this
+   adds utilities/components only and never resets the template base styles.
+   Imported from main.jsx (so Vite + PostCSS process it); the static brand
+   layer in /public still loads last for template overrides. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

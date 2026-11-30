@@ -8,3 +8,8 @@ dist
 !.env.example
 .vercel
 supabase/.temp/
+
+# local QA artifacts
+.playwright-mcp/
+*-after-*.png
+home-after-*.png
