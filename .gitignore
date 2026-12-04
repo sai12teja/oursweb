@@ -9,5 +9,11 @@ dist
 .vercel
 supabase/.temp/
 
-# visual QA artifacts
+# local QA artifacts
+.playwright-mcp/
+*-after-*.png
+home-after-*.png
+
+# visual QA before/after screenshots
+qa/
 shots/
